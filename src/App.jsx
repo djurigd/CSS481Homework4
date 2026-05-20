@@ -11,8 +11,8 @@ import { NotFound } from './components/NotFound'
 function App() {
   return (
     <>
-    
       <BrowserRouter>
+        <NavBar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/anime" element={<AnimeList />} />
@@ -23,7 +23,7 @@ function App() {
         </Routes>
       </BrowserRouter>
     </>
-  )
+  );
 }
 
 export default App

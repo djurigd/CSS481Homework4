@@ -1,6 +1,5 @@
-import React from 'react';
-
 function Home() {
+  // An HTML structure for Home page
   return(
     <>
       <div>

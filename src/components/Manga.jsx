@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 
-function Manga() {
+export function Manga() {
   // Parameter for manga ID, state for manga result
   const { mangaId } = useParams();
   const [manga, setManga] = useState({});
@@ -16,17 +16,14 @@ function Manga() {
       // If the response returns a 200 status, extract the necessary manga info
       if (response.ok) {
         const result = await response.json();
-        if (result.success) {
-          setManga({
-            id: result.mal_id,
-            image: result.images.jpg.image_url,
-            title: result.title,
-            synopsis: result.synopsis,
-            airingStatus: result.status,
-            airingString: result.aired.string,
-            score: result.score
-          });
-        }
+        console.log(result);
+        setManga({
+          id: result.data.mal_id,
+          image: result.data.images.jpg.image_url,
+          title: result.data.title,
+          synopsis: result.data.synopsis,
+          score: result.data.score
+        });
       }
     }
 
@@ -36,18 +33,16 @@ function Manga() {
   // An HTML skeleton for displaying manga
   return(
     <>
-      <div>
-        <h1>{manga.title}</h1>
-        <p>{`Synopsis: ${manga.synopsis}`}</p>
-        <p>{`Status: ${manga.airingStatus}`}</p>
-        <p>{`Airing: ${manga.airingString}`}</p>
-        <p>{`Score: ${manga.score}`}</p>
-      </div>
-      <div>
-        <img src={manga.image} alt={`Cover for ${manga.title}`} />
+      <div className="display-result">
+        <div className="anime-manga-section">
+          <h1>{manga.title}</h1>
+          <p>{`Synopsis: ${manga.synopsis}`}</p>
+          <p>{`Score: ${manga.score}`}</p>
+        </div>
+        <div>
+          <img src={manga.image} alt={`Cover for ${manga.title}`} />
+        </div>
       </div>
     </>
   )
 }
-
-export default Manga

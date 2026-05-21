@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
-function NavBar() {
+export function NavBar() {
   const [currentId, setCurrentId] = useState({});
 
   const pages = [
@@ -11,13 +11,13 @@ function NavBar() {
   ]
   return(
     <>
-      <div className="navigation-bar">
-        {pages.map((link, id) =>
-          <Link key={id} to={link.to} className="navigation-button" id={currentId === id ? "current" : ""} onClick={() => setCurrentId(id)}>{link.page}</Link>
-        )}
-      </div>
+      <nav>
+        <ul>
+          {pages.map((link, id) =>
+            <li key={id} className="navigation-button" id={currentId === id ? "current" : ""}><Link to={link.to} className="navigation-button" id={currentId === id ? "current" : ""} onClick={() => setCurrentId(id)}>{link.page}</Link></li>
+          )}
+        </ul>
+      </nav>
     </>
   )
 }
-
-export default NavBar

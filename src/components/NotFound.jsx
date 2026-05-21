@@ -1,4 +1,4 @@
-function NotFound() {
+export function NotFound() {
   // An HTML structure for any content not found in this website
   return(
     <>
@@ -9,5 +9,3 @@ function NotFound() {
     </>
   )
 }
-
-export default NotFound
